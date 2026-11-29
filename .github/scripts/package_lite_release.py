@@ -18,6 +18,8 @@ import shutil
 import zipfile
 from pathlib import Path
 
+from normalize_release_notes import notice
+
 ROOT = Path(__file__).resolve().parents[2]
 TAG = "rolling-lite"
 # The Makefile's LITE_DEVICES, with each download's title.
@@ -159,7 +161,8 @@ def release_notes(release, repository):
         f"[{zip_name(device, version)}]({downloads}/{zip_name(device, version)}) |\n"
         for device, title in DEVICES.items())
     return (
-        f"**RiptOPLite** `{version}` - Development build [{revision[:8]}]({base}/commit/{revision}).\n\n"
+        notice(base)
+        + f"**RiptOPLite** `{version}` - Development build [{revision[:8]}]({base}/commit/{revision}).\n\n"
         "One loader per game device, for consoles that only play from one. Each is RiptOPL Korium with "
         "that device's drivers alone, so it is smaller; Memory Card (MMCE) and network modules stay in "
         "every build. HDD covers both APA and exFAT drives and DESR DVR games; UDPFS covers Files and IMG.\n\n"

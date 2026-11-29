@@ -106,8 +106,12 @@ class ReleaseNotesTests(unittest.TestCase):
         self.assertEqual(names[:3], ["RIPTOPL-v1.zip", "RIPTOPL-BUGREPORT-v1.zip", "RIPTOPL.ELF"])
 
     def test_channels_and_tagged_releases(self):
-        for tag in ("rolling", "rolling-korium", "v1.2.3"):
+        for tag in ("rolling", "rolling-korium", "rolling-ra", "v1.2.3"):
             body = self.render(tag=tag)
+            # The experimental notice opens every release description.
+            self.assertTrue(body.startswith("> [!WARNING]\n> ## RetroAchievements and IGR Menu are Experimental, Regular Build Kit Recommended for Best Reliability and Compatibility.\n"), body[:200])
+            if tag == "rolling-ra":
+                continue
             self.assertIn(f"/releases/download/{tag}/RIPTOPL.ELF", body)
             self.assertIn("<summary>Changelog</summary>", body)
             self.assertEqual("Korium Komblete" in body, tag == "rolling-korium")
