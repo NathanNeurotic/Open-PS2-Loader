@@ -13,6 +13,18 @@ ORBIT_LINK = (f"[ORBIT Neutrino RA runtime {ORBIT['tag']}]"
               f"(https://github.com/{ORBIT['repository']}/releases/tag/{ORBIT['tag']})")
 
 
+# The maintainer's notice (2026-11-28): the first thing on every release description, and the same words
+# in the README, on the site and on the wiki Home. Keep the wording exactly as it is.
+EXPERIMENTAL_NOTICE = ("RetroAchievements and IGR Menu are Experimental, Regular Build Kit Recommended for Best "
+                       "Reliability and Compatibility.")
+
+
+def notice(base):
+    """The warning that opens every release description, pointing at the regular kit on rolling."""
+    return (f"> [!WARNING]\n> ## {EXPERIMENTAL_NOTICE}\n>\n"
+            f"> Regular Build Kit: `RIPTOPL-<version>.zip` from the [rolling release]({base}/releases/tag/rolling).\n\n")
+
+
 def description(name):
     fixed = {
         "RIPTOPL.ELF": "Standard loader update; replace your existing ELF.",
@@ -121,7 +133,7 @@ def render(assets, tag, revision, repository, server, version, neutrino, readme)
     # Neutrino Watch consumes this exact phrase, including the following space.
     marker = f"<!-- Neutrino Included build: {neutrino} -->\n\n" if neutrino else ""
     return (
-        header + "\n\n"
+        notice(base) + header + "\n\n"
         + "<details>\n<summary>Changelog</summary>\n\nLatest 10 commits included in this build:\n\n" + changes
         + f"\n\n[Full changelog]({base}/commits/{sha})\n\n</details>\n\n"
         + "<details>\n<summary>Downloads</summary>\n\n" + "\n".join(downloads)

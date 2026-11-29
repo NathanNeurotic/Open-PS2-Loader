@@ -6,6 +6,13 @@
 
 <p align="center"><img alt="RiptOPL" src="docs/assets/riptopl.png" /></p>
 
+<!-- experimental-notice:start (same words on the site, the wiki and every release description) -->
+> [!WARNING]
+> ## RetroAchievements and IGR Menu are Experimental, Regular Build Kit Recommended for Best Reliability and Compatibility.
+>
+> Regular Build Kit: `RIPTOPL-<version>.zip` from the [rolling release](https://github.com/NathanNeurotic/Open-PS2-Loader/releases/tag/rolling).
+<!-- experimental-notice:end -->
+
 <p align="center">
   <img width="400" height="92" alt="AI-Assisted-Software-Lovers-Only" src="https://github.com/user-attachments/assets/71335775-9fe3-4507-ac2c-caa851abb24c" />
 </p>
