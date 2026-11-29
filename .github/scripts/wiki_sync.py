@@ -23,6 +23,12 @@ from markdownify import MarkdownConverter
 REPO = "https://github.com/NathanNeurotic/Open-PS2-Loader"
 SITE = "https://nathanneurotic.github.io/Open-PS2-Loader/"
 WIKI = REPO + "/wiki/"
+# The maintainer's notice (2026-11-28), first on the wiki's Home and atop the sidebar of every page. Same
+# words as the README, the site and every release description (normalize_release_notes.py); keep them exact.
+EXPERIMENTAL_NOTICE = ("RetroAchievements and IGR Menu are Experimental, Regular Build Kit Recommended for Best "
+                       "Reliability and Compatibility.")
+NOTICE_BANNER = (f"> [!WARNING]\n> ## {EXPERIMENTAL_NOTICE}\n>\n"
+                 f"> Regular Build Kit: `RIPTOPL-<version>.zip` from the [rolling release]({REPO}/releases/tag/rolling).\n\n")
 ROOT = None  # Explicit output checkout, selected by --wiki.
 MD = MarkdownIt("commonmark", {"html": True}).enable("table")
 COMPAT_BUILDER = '''"""Compatibility entry point; the reviewed builder now lives in the source repository."""
@@ -346,7 +352,7 @@ def link(label, page):
 
 
 def home():
-    text = f"""> [!IMPORTANT]
+    text = NOTICE_BANNER + f"""> [!IMPORTANT]
 > **This is the legacy version of RiptOPL.** We have moved over to ps2build's **C++ Edition** at
 > **[NathanNeurotic/RiptOPL](https://github.com/NathanNeurotic/RiptOPL)**, where new development now happens.
 
@@ -409,7 +415,7 @@ a guide does not establish hardware compatibility.
 
 
 def sidebar():
-    text = "**" + link("RiptOPL Wiki", "Home") + "**\n\n"
+    text = f"> [!WARNING]\n> **{EXPERIMENTAL_NOTICE}**\n\n" + "**" + link("RiptOPL Wiki", "Home") + "**\n\n"
     for group, pages in SITE_GROUPS.items():
         text += f"**{group}**\n\n"
         text += "\n".join("- " + link(title, page) for _, page, title in pages) + "\n\n"

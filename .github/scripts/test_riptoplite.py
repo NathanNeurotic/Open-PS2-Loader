@@ -152,6 +152,7 @@ class ChannelTests(unittest.TestCase):
                 self.assertFalse(any(n.startswith("APPS/") for n in names))
         self.assertFalse(any(n.startswith("RIPTOPLITE-RA-") and n.endswith(".ELF") for n in release["assets"]))
         notes = lite.release_notes(release, "NathanNeurotic/Open-PS2-Loader")
+        self.assertTrue(notes.startswith("> [!WARNING]\n> ## RetroAchievements and IGR Menu are Experimental, Regular Build Kit Recommended for Best Reliability and Compatibility.\n"))
         for title in lite.DEVICES.values():
             self.assertIn(f"/releases/download/rolling-lite/RIPTOPLITE-{title}.ELF)", notes)
             self.assertIn(f"/releases/download/rolling-lite/RIPTOPLITE-RA-{title}-{version}.zip)", notes)
