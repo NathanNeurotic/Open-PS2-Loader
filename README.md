@@ -1,5 +1,5 @@
 > [!IMPORTANT]
-> **This is the legacy version of RiptOPL.** We have moved over to ps2build's **C++ Edition** at
+> **This is the legacy version of RiptOPL.** We have moved over to the **C++ Edition** at
 > **[NathanNeurotic/RiptOPL](https://github.com/NathanNeurotic/RiptOPL)**,
 > where new development now happens.
 
@@ -19,7 +19,7 @@
 
 > **[RiptOPL](https://github.com/NathanNeurotic/RiptOPL) is developed in partnership and collaboration with the [RIPPS2 Project](https://github.com/akilluminati47/RIPPS2) by [Akilluminati47](https://github.com/akilluminati47).**
 
-> **C++ Edition on [ps2build](https://ps2build.dev/).** The [C++ Edition](https://github.com/NathanNeurotic/RiptOPL), built with ps2build in collaboration with **[techwritescode](https://github.com/techwritescode)**, is now the main line of RiptOPL.
+> **C++ Edition.** The [C++ Edition](https://github.com/NathanNeurotic/RiptOPL), built with the [ps2build](https://github.com/ps2build) SDK and toolchain by [techwritescode](https://github.com/techwritescode), is now the main line of RiptOPL.
 
 ## Interface languages
 
